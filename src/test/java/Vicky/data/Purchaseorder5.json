@@ -1,0 +1,13 @@
+@DataProvider
+public Object[][] getData() throws IOException {
+    // Corrected to point to your actual purchaseData.json file
+    String jsonPath = System.getProperty("user.dir") + "\\src\\test\\java\\Vicky\\data\\purchaseData.json";
+    
+    List<HashMap<String, String>> data = getjsondata(jsonPath);
+    
+    Object[][] dataMatrix = new Object[data.size()][1];
+    for (int i = 0; i < data.size(); i++) {
+        dataMatrix[i][0] = data.get(i);
+    }
+    return dataMatrix;
+}
